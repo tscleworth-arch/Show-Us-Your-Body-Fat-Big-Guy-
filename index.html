@@ -296,6 +296,9 @@
     <div class="legend-item"><span class="swatch sw-rec"></span>Recovery — sauna, cold plunge, mobility</div>
     <div class="legend-item"><span class="swatch sw-taper"></span>Taper — final 3 days, volume cut</div>
   </div>
+  <p style="color:var(--ink-faint); font-size:0.85rem; margin-top:1.6rem; max-width:60ch; line-height:1.6;">
+    Built around the F22 rack — squat/bench/OHP, dip bars, pull-up bar, dual cable pulley, landmine — plus a bench, barbell, trap bar, adjustable dumbbells, and a jump rope. No leg press or leg extension/curl machine: quad work runs through free-weight squats and lunges, hamstrings through the trap bar and RDLs, and the landmine covers shoulder/back angles the cable can't.
+  </p>
 </section>
 
 <section id="thermal">
@@ -401,32 +404,36 @@ const WEEK_ORDER = ['A','B','C','D','E','F','R'];
 
 const MENU = [
   {tag:'am', pill:'A · AM', name:'Chest / Triceps — Strength', lifts:[
-    ['Barbell bench press','4×6–8'], ['Incline DB press','3×8–10'], ['Weighted dips','3×8'],
-    ['Close-grip bench','3×8'], ['Overhead tricep extension','3×10']]},
+    ['Barbell bench press','4×6–8'], ['Weighted dips (dip bar)','3×8–10'], ['Incline DB press','3×8–10'],
+    ['Close-grip bench','3×8'], ['Overhead DB tricep extension','3×10']]},
   {tag:'pm', pill:'A · PM', name:'Back / Biceps — Pump', lifts:[
-    ['Lat pulldown','4×12–15'], ['Chest-supported row','3×12'], ['Cable pullover','3×15'],
+    ['Cable lat pulldown','4×12–15'], ['Trap bar row','3×12'], ['Single-arm cable row','3×12/side'],
     ['Cable curl','3×15'], ['Incline DB curl','3×12, drop last set']]},
   {tag:'am', pill:'B · AM', name:'Legs — Quad Focus — Strength', lifts:[
-    ['Back squat','4×6–8'], ['Leg press','3×10'], ['Walking lunge','3×10/leg'], ['Leg extension','3×12']]},
+    ['Barbell back squat','4×6–8'], ['Front squat or heels-elevated goblet squat','3×8'],
+    ['Bulgarian split squat (DB)','3×8/leg'], ['Walking lunge (DB)','3×10/leg']]},
   {tag:'pm', pill:'B · PM', name:'Shoulders — Pump', lifts:[
-    ['DB shoulder press','3×12'], ['Lateral raise','4×15, drop last set'], ['Cable rear delt fly','3×15'], ['Front raise','3×12']]},
+    ['Landmine single-arm press','3×12/side'], ['DB lateral raise','4×15, drop last set'],
+    ['Cable rear delt fly','3×15'], ['DB front raise','3×12']]},
   {tag:'am', pill:'C · AM', name:'Back / Biceps — Strength', lifts:[
-    ['Weighted pull-ups','4×6–8'], ['Barbell row','4×8'], ['T-bar row','3×10'], ['Barbell curl','3×8']]},
+    ['Weighted pull-ups','4×6–8'], ['Barbell row','4×8'], ['Landmine row (both hands)','3×10'], ['Barbell curl','3×8']]},
   {tag:'pm', pill:'C · PM', name:'Chest / Triceps — Pump', lifts:[
-    ['Incline DB press','3×12'], ['Cable fly','3×15'], ['Machine chest press','3×15'], ['Rope pushdown','3×15, drop last set']]},
+    ['Incline DB press','3×12'], ['Cable fly','3×15'], ['Dip bar burnout (bodyweight)','3×to failure'], ['Cable rope pushdown','3×15, drop last set']]},
   {tag:'am', pill:'D · AM', name:'Legs — Posterior Chain — Strength', lifts:[
-    ['Romanian deadlift','4×6–8'], ['Hip thrust','3×10'], ['Leg curl','3×10'], ['Bulgarian split squat','3×8/leg']]},
+    ['Trap bar deadlift','4×6–8'], ['Barbell hip thrust (bench-supported)','3×10'],
+    ['Single-leg RDL (DB)','3×10/leg'], ['Nordic curl negative or DB good morning','3×10']]},
   {tag:'pm', pill:'D · PM', name:'Arms + Abs — Pump', lifts:[
-    ['Curl / pushdown superset','4 rounds × 12'], ['Hammer curl','3×12'], ['Overhead rope extension','3×15'],
-    ['Cable crunch','3×15'], ['Hanging leg raise','3×15']]},
+    ['Cable curl / pushdown superset','4 rounds × 12'], ['DB hammer curl','3×12'], ['Overhead cable rope extension','3×15'],
+    ['Cable crunch','3×15'], ['Hanging leg raise (pull-up bar)','3×15']]},
   {tag:'am', pill:'E · AM', name:'Shoulders / Traps — Strength', lifts:[
-    ['Standing OHP','4×6–8'], ['Barbell shrug','4×10'], ['Upright row','3×10'], ['Cable lateral raise','3×15']]},
+    ['Standing barbell OHP','4×6–8'], ['Trap bar shrug','4×10'], ['Landmine single-arm push press','3×8/side'], ['Cable lateral raise','3×15']]},
   {tag:'pm', pill:'E · PM', name:'Chest / Back Superset — Pump', lifts:[
-    ['Press / row superset','4 rounds × 12–15'], ['Giant set: fly + pullover + face pull','2 rounds']]},
+    ['DB press / cable row superset','4 rounds × 12–15'], ['Giant set: cable fly + pullover + face pull','2 rounds']]},
   {tag:'am', pill:'F · AM', name:'Legs / Calves — Strength', lifts:[
-    ['Front squat','4×6–8'], ['Leg press','3×12'], ['Standing calf raise','4×12'], ['Seated calf raise','3×15']]},
+    ['Front squat (or goblet)','4×6–8'], ['Walking lunges (DB)','3×12/leg'],
+    ['Standing DB calf raise (off a plate)','4×15'], ['Seated DB calf raise (DB on knee)','3×20']]},
   {tag:'pm', pill:'F · PM', name:'Full-Body Pump + Abs', lifts:[
-    ['Circuit ×3: goblet squat, push-up, row,','12–15 reps each'], ['lateral raise, curl, plank/crunch','minimal rest']]},
+    ['Circuit ×3: landmine squat-to-press, DB row,','12–15 reps each'], ['dip, lateral raise, cable curl, hanging knee raise','jump rope 60s between rounds']]},
 ];
 
 // Build calendar: 28 days of A-F/R ×4, then A,B,C, then Taper1, Taper2, Peak
