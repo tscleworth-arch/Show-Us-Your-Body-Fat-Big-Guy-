@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aesthetic Hypertrophy Sprint — Aug 9 → Sep 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#EDEAE4;
+    --ink-dim:#9195A0;
+    --ink-faint:#5B5F68;
+    --bg:#111317;
+    --panel:#1A1D22;
+    --panel-2:#20242B;
+    --line:#2B2F37;
+    --steel:#4E85A8;
+    --steel-dim:#2F4A5C;
+    --rust:#E1592E;
+    --rust-dim:#5C2E1E;
+    --ice:#7FD8D0;
+    --ice-dim:#274543;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Oswald',sans-serif; text-transform:uppercase;}
+
+  a{color:inherit;}
+
+  /* ===== HERO ===== */
+  header.hero{
+    padding:5rem 6vw 4rem;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    top:-40%; right:-10%;
+    width:60vw; height:180%;
+    background:radial-gradient(circle at center, rgba(225,89,46,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    margin-bottom:1.4rem;
+  }
+  .eyebrow .dot{width:6px;height:6px;background:var(--rust);border-radius:50%;display:inline-block;}
+  h1.display{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:0.96;
+    font-weight:700;
+    letter-spacing:0.01em;
+    margin:0 0 1.6rem;
+    max-width:16ch;
+  }
+  h1.display .line2{color:var(--ink-dim);}
+  .hero-sub{
+    font-size:1.05rem;
+    color:var(--ink-dim);
+    max-width:52ch;
+    line-height:1.6;
+    margin-bottom:2.6rem;
+  }
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(120px,1fr));
+    gap:0;
+    border-top:1px solid var(--line);
+    max-width:640px;
+  }
+  .stat{
+    padding:1.1rem 0.4rem 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Oswald',sans-serif;
+    font-size:2.1rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1;
+  }
+  .stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    margin-top:0.4rem;
+  }
+
+  section{padding:4rem 6vw; border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:2.4rem;}
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.15em;
+    color:var(--rust);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:0.6rem;
+  }
+  .section-head h2{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(1.5rem,3vw,2.1rem);
+    font-weight:600;
+    margin:0;
+  }
+  .section-head p{color:var(--ink-dim); max-width:60ch; margin:0.8rem 0 0; line-height:1.6;}
+
+  /* ===== LEGEND ===== */
+  .legend{display:flex; flex-wrap:wrap; gap:1.6rem;}
+  .legend-item{display:flex; align-items:center; gap:0.6rem; font-size:0.85rem; color:var(--ink-dim);}
+  .swatch{width:14px;height:14px; border-radius:3px; flex-shrink:0;}
+  .sw-am{background:var(--steel);}
+  .sw-pm{background:var(--rust);}
+  .sw-rec{background:var(--ice);}
+  .sw-taper{background:linear-gradient(135deg,var(--rust),var(--ice));}
+
+  /* ===== THERMAL PROTOCOL (signature) ===== */
+  .thermal-wrap{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:3rem;
+    align-items:center;
+  }
+  @media (max-width:760px){ .thermal-wrap{grid-template-columns:1fr; gap:2rem;} }
+
+  .gauge{
+    position:relative;
+    height:340px;
+    width:100%;
+    max-width:220px;
+    margin:0 auto;
+    border-radius:120px;
+    background:linear-gradient(180deg, var(--rust) 0%, var(--rust) 42%, var(--panel-2) 42%, var(--panel-2) 58%, var(--steel) 58%, var(--ice) 100%);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .gauge .tick{
+    position:absolute; left:0; right:0; height:1px; background:rgba(17,19,23,0.35);
+  }
+  .gauge .mark{
+    position:absolute; left:100%; margin-left:10px; white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--ink-faint);
+    transform:translateY(-50%);
+  }
+  .thermal-copy h3{
+    font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:1.3rem;
+    margin:0 0 0.8rem; color:var(--ink);
+  }
+  .thermal-block{margin-bottom:1.8rem;}
+  .thermal-block:last-child{margin-bottom:0;}
+  .thermal-block .k{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;
+  }
+  .thermal-block.hot .k{color:var(--rust);}
+  .thermal-block.cold .k{color:var(--ice);}
+  .thermal-block p{margin:0; color:var(--ink-dim); line-height:1.65; font-size:0.95rem;}
+
+  /* ===== WEEKLY TEMPLATE ===== */
+  .week-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .day-card{background:var(--panel); padding:1.5rem;}
+  .day-card .letter{
+    font-family:'Oswald',sans-serif; font-size:2rem; font-weight:600; color:var(--ink-faint);
+    line-height:1; margin-bottom:1rem;
+  }
+  .day-card.recovery .letter{color:var(--ice);}
+  .sess{display:flex; gap:0.7rem; margin-bottom:0.7rem; align-items:baseline;}
+  .sess:last-child{margin-bottom:0;}
+  .sess .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.65rem; font-weight:600;
+    padding:0.15rem 0.4rem; border-radius:2px; flex-shrink:0;
+  }
+  .sess.am .tag{background:var(--steel-dim); color:var(--steel);}
+  .sess.pm .tag{background:var(--rust-dim); color:var(--rust);}
+  .sess .txt{font-size:0.88rem; color:var(--ink-dim); line-height:1.4;}
+  .day-card.recovery .txt{color:var(--ice); opacity:0.85;}
+
+  /* ===== EXERCISE MENU ===== */
+  .menu-list{display:flex; flex-direction:column; gap:0;}
+  .menu-item{
+    border-bottom:1px solid var(--line);
+    padding:1.4rem 0;
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:1.5rem;
+  }
+  @media (max-width:700px){ .menu-item{grid-template-columns:1fr; gap:0.5rem;} }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item .name{
+    font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:1.05rem; font-weight:500;
+  }
+  .menu-item .name .pill{
+    font-family:'IBM Plex Mono',monospace; font-size:0.62rem; font-weight:600;
+    padding:0.1rem 0.4rem; border-radius:2px; margin-right:0.5rem; text-transform:uppercase;
+    display:inline-block; vertical-align:middle;
+  }
+  .pill.am{background:var(--steel-dim); color:var(--steel);}
+  .pill.pm{background:var(--rust-dim); color:var(--rust);}
+  .menu-item .lifts{
+    font-family:'IBM Plex Mono',monospace; font-size:0.82rem; color:var(--ink-dim); line-height:2;
+  }
+  .menu-item .lifts span.set{color:var(--ink);}
+
+  /* ===== FILTERS ===== */
+  .filters{display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.05em;
+    text-transform:uppercase; padding:0.5rem 1rem; background:transparent;
+    border:1px solid var(--line); color:var(--ink-dim); border-radius:20px; cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink-faint); color:var(--ink);}
+  .filter-btn.active{background:var(--rust); border-color:var(--rust); color:#14161A; font-weight:600;}
+
+  /* ===== CALENDAR ===== */
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+  }
+  .cal-card{background:var(--panel); padding:1rem; transition:opacity 0.2s ease;}
+  .cal-card .date{
+    font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink-faint);
+    display:flex; justify-content:space-between; margin-bottom:0.8rem;
+  }
+  .cal-card .date .badge{
+    font-weight:600; padding:0.05rem 0.35rem; border-radius:2px;
+  }
+  .cal-card .cal-sess{font-size:0.76rem; line-height:1.5; margin-bottom:0.35rem;}
+  .cal-card .cal-sess .k{color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; font-size:0.62rem; text-transform:uppercase; margin-right:0.3rem;}
+  .cal-card.type-R{background:var(--ice-dim);}
+  .cal-card.type-R .cal-sess{color:var(--ice);}
+  .cal-card.type-TAPER{background:linear-gradient(160deg, var(--panel), var(--rust-dim) 180%);}
+  .cal-card.hidden{display:none;}
+
+  /* ===== FOOTER NOTES ===== */
+  .notes-grid{display:grid; grid-template-columns:1fr 1fr; gap:2.5rem;}
+  @media (max-width:700px){ .notes-grid{grid-template-columns:1fr;} }
+  .note h4{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--rust); margin:0 0 0.8rem;
+  }
+  .note ul{margin:0; padding-left:1.1rem; color:var(--ink-dim); line-height:1.75; font-size:0.92rem;}
+  .note ul li{margin-bottom:0.4rem;}
+
+  footer{padding:2.5rem 6vw; text-align:center;}
+  footer p{color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.06em;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span>Training Block · 34 Days</div>
+  <h1 class="display">Aesthetic Hypertrophy<br><span class="line2">Sprint</span></h1>
+  <p class="hero-sub">Two sessions a day, six days a week. AM builds strength in a tight rep range, PM chases the pump. Sauna and cold plunge run underneath the whole block to keep recovery ahead of the workload. Ends fresh, not fried, on September 11.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num">34</div><div class="lbl">Days</div></div>
+    <div class="stat"><div class="num">54</div><div class="lbl">Sessions</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Recovery Days</div></div>
+    <div class="stat"><div class="num">2×</div><div class="lbl">Freq / Muscle / Wk</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <span class="tag">Legend</span>
+    <h2>How to read this block</h2>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="swatch sw-am"></span>AM — Strength (6–10 reps, 2–3 min rest)</div>
+    <div class="legend-item"><span class="swatch sw-pm"></span>PM — Pump (12–20 reps, short rest)</div>
+    <div class="legend-item"><span class="swatch sw-rec"></span>Recovery — sauna, cold plunge, mobility</div>
+    <div class="legend-item"><span class="swatch sw-taper"></span>Taper — final 3 days, volume cut</div>
+  </div>
+</section>
+
+<section id="thermal">
+  <div class="section-head">
+    <span class="tag">Signature Protocol</span>
+    <h2>Sauna &amp; cold plunge, timed correctly</h2>
+    <p>Cold immersion right after lifting can blunt the same inflammatory signal that drives hypertrophy. So heat is unrestricted, cold is scheduled away from training.</p>
+  </div>
+  <div class="thermal-wrap">
+    <div class="gauge" aria-hidden="true">
+      <div class="mark" style="top:15%;">Sauna — anytime post-PM</div>
+      <div class="mark" style="top:50%;">Neutral window</div>
+      <div class="mark" style="top:80%;">Cold — AM pre-lift or Recovery days</div>
+    </div>
+    <div class="thermal-copy">
+      <div class="thermal-block hot">
+        <div class="k">🔥 Sauna — use freely</div>
+        <p>15–20 min, ideally right after your PM session. Supports blood flow and recovery without interfering with the adaptation you just trained for.</p>
+      </div>
+      <div class="thermal-block cold">
+        <div class="k">❄ Cold plunge — schedule it</div>
+        <p>2–4 min, kept 6+ hours from any lifting. Best slots: first thing in the morning before an AM session, or built into full Recovery days.</p>
+      </div>
+      <div class="thermal-block">
+        <div class="k" style="color:var(--ink-dim);">Rule of thumb</div>
+        <p>If you trained today, save the cold for tomorrow morning or a recovery day — not tonight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="template">
+  <div class="section-head">
+    <span class="tag">Weekly Template</span>
+    <h2>The 7-day rotation</h2>
+    <p>Repeats roughly four and a half times across the block. Each muscle group lands twice a week — once heavy, once for volume.</p>
+  </div>
+  <div class="week-grid" id="weekGrid"></div>
+</section>
+
+<section id="menu">
+  <div class="section-head">
+    <span class="tag">Session Menus</span>
+    <h2>What each session actually looks like</h2>
+  </div>
+  <div class="menu-list" id="menuList"></div>
+</section>
+
+<section id="calendar">
+  <div class="section-head">
+    <span class="tag">Full Calendar</span>
+    <h2>Aug 9 → Sep 11</h2>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-f="ALL">All</button>
+    <button class="filter-btn" data-f="R">Recovery only</button>
+    <button class="filter-btn" data-f="TAPER">Taper</button>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <span class="tag">Reference</span>
+    <h2>Progression &amp; recovery notes</h2>
+  </div>
+  <div class="notes-grid">
+    <div class="note">
+      <h4>Progression</h4>
+      <ul>
+        <li>Add weight or a rep once you hit the top of a strength lift's rep range.</li>
+        <li>On pump sessions, the last 1–2 sets of each move should be genuinely hard — use drop sets on isolation work.</li>
+        <li>No formal deload is built in beyond the weekly recovery day. If joints or CNS feel fried around week 3, cut PM volume ~30% that week rather than skipping lifts entirely.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Nutrition &amp; sleep</h4>
+      <ul>
+        <li>Protein: roughly 1g per lb of bodyweight per day, spread across meals.</li>
+        <li>Sleep is the real limiter on a two-a-day block — protect it hard.</li>
+        <li>Sauna post-PM most days aids recovery without blunting gains; keep cold plunge 6+ hours from lifting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>AESTHETIC HYPERTROPHY SPRINT — AUG 9 – SEP 11</p>
+</footer>
+
+<script>
+const SESSIONS = {
+  A: { am:{tag:'Chest/Tri', txt:'Chest + Triceps — Strength'}, pm:{tag:'Back/Bi', txt:'Back + Biceps — Pump'} },
+  B: { am:{tag:'Legs', txt:'Legs — Quad Focus — Strength'}, pm:{tag:'Shoulders', txt:'Shoulders — Pump'} },
+  C: { am:{tag:'Back/Bi', txt:'Back + Biceps — Strength'}, pm:{tag:'Chest/Tri', txt:'Chest + Triceps — Pump'} },
+  D: { am:{tag:'Legs', txt:'Legs — Posterior Chain — Strength'}, pm:{tag:'Arms', txt:'Arms + Abs — Pump'} },
+  E: { am:{tag:'Shoulders', txt:'Shoulders + Traps — Strength'}, pm:{tag:'Chest/Back', txt:'Chest/Back Superset — Pump'} },
+  F: { am:{tag:'Legs', txt:'Legs + Calves — Strength'}, pm:{tag:'Full Body', txt:'Full-Body Pump + Abs'} },
+  R: { rec:true, txt:'Recovery — sauna, cold plunge, mobility, easy walk' }
+};
+
+const WEEK_ORDER = ['A','B','C','D','E','F','R'];
+
+const MENU = [
+  {tag:'am', pill:'A · AM', name:'Chest / Triceps — Strength', lifts:[
+    ['Barbell bench press','4×6–8'], ['Incline DB press','3×8–10'], ['Weighted dips','3×8'],
+    ['Close-grip bench','3×8'], ['Overhead tricep extension','3×10']]},
+  {tag:'pm', pill:'A · PM', name:'Back / Biceps — Pump', lifts:[
+    ['Lat pulldown','4×12–15'], ['Chest-supported row','3×12'], ['Cable pullover','3×15'],
+    ['Cable curl','3×15'], ['Incline DB curl','3×12, drop last set']]},
+  {tag:'am', pill:'B · AM', name:'Legs — Quad Focus — Strength', lifts:[
+    ['Back squat','4×6–8'], ['Leg press','3×10'], ['Walking lunge','3×10/leg'], ['Leg extension','3×12']]},
+  {tag:'pm', pill:'B · PM', name:'Shoulders — Pump', lifts:[
+    ['DB shoulder press','3×12'], ['Lateral raise','4×15, drop last set'], ['Cable rear delt fly','3×15'], ['Front raise','3×12']]},
+  {tag:'am', pill:'C · AM', name:'Back / Biceps — Strength', lifts:[
+    ['Weighted pull-ups','4×6–8'], ['Barbell row','4×8'], ['T-bar row','3×10'], ['Barbell curl','3×8']]},
+  {tag:'pm', pill:'C · PM', name:'Chest / Triceps — Pump', lifts:[
+    ['Incline DB press','3×12'], ['Cable fly','3×15'], ['Machine chest press','3×15'], ['Rope pushdown','3×15, drop last set']]},
+  {tag:'am', pill:'D · AM', name:'Legs — Posterior Chain — Strength', lifts:[
+    ['Romanian deadlift','4×6–8'], ['Hip thrust','3×10'], ['Leg curl','3×10'], ['Bulgarian split squat','3×8/leg']]},
+  {tag:'pm', pill:'D · PM', name:'Arms + Abs — Pump', lifts:[
+    ['Curl / pushdown superset','4 rounds × 12'], ['Hammer curl','3×12'], ['Overhead rope extension','3×15'],
+    ['Cable crunch','3×15'], ['Hanging leg raise','3×15']]},
+  {tag:'am', pill:'E · AM', name:'Shoulders / Traps — Strength', lifts:[
+    ['Standing OHP','4×6–8'], ['Barbell shrug','4×10'], ['Upright row','3×10'], ['Cable lateral raise','3×15']]},
+  {tag:'pm', pill:'E · PM', name:'Chest / Back Superset — Pump', lifts:[
+    ['Press / row superset','4 rounds × 12–15'], ['Giant set: fly + pullover + face pull','2 rounds']]},
+  {tag:'am', pill:'F · AM', name:'Legs / Calves — Strength', lifts:[
+    ['Front squat','4×6–8'], ['Leg press','3×12'], ['Standing calf raise','4×12'], ['Seated calf raise','3×15']]},
+  {tag:'pm', pill:'F · PM', name:'Full-Body Pump + Abs', lifts:[
+    ['Circuit ×3: goblet squat, push-up, row,','12–15 reps each'], ['lateral raise, curl, plank/crunch','minimal rest']]},
+];
+
+// Build calendar: 28 days of A-F/R ×4, then A,B,C, then Taper1, Taper2, Peak
+const START = new Date(2026,7,9); // Aug 9 2026
+const calDays = [];
+let cycleIdx = 0;
+for(let i=0; i<31; i++){
+  const type = WEEK_ORDER[cycleIdx % 7];
+  calDays.push({type});
+  cycleIdx++;
+}
+calDays.push({type:'TAPER', label:'Taper 1', txt:'Single AM session — full-body pump, light-moderate loads. PM: sauna only.'});
+calDays.push({type:'TAPER', label:'Taper 2', txt:'Full recovery — mobility, easy walk, sauna + cold plunge, dial in food/water/sodium.'});
+calDays.push({type:'TAPER', label:'Peak Day', txt:'Short AM activation pump — light, high-rep, full-body, 25 min. Sauna in the afternoon.'});
+
+const dayFmt = (d) => d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'});
+
+function buildWeekGrid(){
+  const el = document.getElementById('weekGrid');
+  WEEK_ORDER.forEach(letter=>{
+    const s = SESSIONS[letter];
+    const card = document.createElement('div');
+    card.className = 'day-card' + (s.rec ? ' recovery' : '');
+    if(s.rec){
+      card.innerHTML = `<div class="letter">R</div><div class="txt">${s.txt}</div>`;
+    } else {
+      card.innerHTML = `<div class="letter">${letter}</div>
+        <div class="sess am"><span class="tag">AM</span><span class="txt">${s.am.txt}</span></div>
+        <div class="sess pm"><span class="tag">PM</span><span class="txt">${s.pm.txt}</span></div>`;
+    }
+    el.appendChild(card);
+  });
+}
+
+function buildMenu(){
+  const el = document.getElementById('menuList');
+  MENU.forEach(m=>{
+    const item = document.createElement('div');
+    item.className = 'menu-item';
+    const liftsHtml = m.lifts.map(l=>`${l[0]} <span class="set">${l[1]}</span>`).join('<br>');
+    item.innerHTML = `<div class="name"><span class="pill ${m.tag}">${m.pill}</span>${m.name}</div>
+      <div class="lifts">${liftsHtml}</div>`;
+    el.appendChild(item);
+  });
+}
+
+function buildCalendar(){
+  const el = document.getElementById('calGrid');
+  calDays.forEach((d,i)=>{
+    const date = new Date(START);
+    date.setDate(START.getDate()+i);
+    const card = document.createElement('div');
+    card.className = 'cal-card type-' + d.type;
+    let inner = `<div class="date"><span>${dayFmt(date)}</span>`;
+    if(d.type === 'TAPER'){
+      inner += `<span class="badge" style="background:var(--rust-dim); color:var(--rust);">${d.label}</span></div>`;
+      inner += `<div class="cal-sess">${d.txt}</div>`;
+    } else if(d.type === 'R'){
+      inner += `<span class="badge" style="background:var(--ice-dim); color:var(--ice);">R</span></div>`;
+      inner += `<div class="cal-sess">${SESSIONS.R.txt}</div>`;
+    } else {
+      const s = SESSIONS[d.type];
+      inner += `<span class="badge" style="background:var(--panel-2); color:var(--ink-faint);">${d.type}</span></div>`;
+      inner += `<div class="cal-sess"><span class="k">AM</span>${s.am.tag}</div>`;
+      inner += `<div class="cal-sess"><span class="k">PM</span>${s.pm.tag}</div>`;
+    }
+    card.innerHTML = inner;
+    card.dataset.type = d.type;
+    el.appendChild(card);
+  });
+}
+
+function initFilters(){
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      document.querySelectorAll('.cal-card').forEach(c=>{
+        if(f==='ALL' || c.dataset.type===f){ c.classList.remove('hidden'); }
+        else { c.classList.add('hidden'); }
+      });
+    });
+  });
+}
+
+buildWeekGrid();
+buildMenu();
+buildCalendar();
+initFilters();
+</script>
+</body>
+</html>
+ to 
